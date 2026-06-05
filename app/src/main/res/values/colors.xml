@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Codex Dark Mode System Colors -->
+    <color name="primary">#00d1ff</color>
+    <color name="on_primary">#10131a</color>
+    <color name="primary_container">#00566a</color>
+    <color name="on_primary_container">#a4e6ff</color>
+    
+    <color name="secondary">#39ff14</color>
+    <color name="on_secondary">#053900</color>
+    <color name="secondary_container">#0f6d00</color>
+    <color name="on_secondary_container">#d7ffc5</color>
+    
+    <color name="tertiary">#bd00ff</color>
+    <color name="on_tertiary">#ffffff</color>
+    <color name="tertiary_container">#8000ae</color>
+    <color name="on_tertiary_container">#f5d0ff</color>
+    
+    <color name="background">#10131a</color>
+    <color name="on_background">#e1e2eb</color>
+    <color name="surface">#1d2026</color>
+    <color name="on_surface">#e1e2eb</color>
+    <color name="surface_variant">#32353c</color>
+    <color name="on_surface_variant">#bbc9cf</color>
+    
+    <color name="outline">#859399</color>
+    <color name="outline_variant">#3c494e</color>
+    
+    <color name="error">#ffb4ab</color>
+    <color name="on_error">#690005</color>
+    <color name="error_container">#93000a</color>
+    <color name="on_error_container">#ffdad6</color>
+
+    <color name="transparent">#00000000</color>
+</resources>
