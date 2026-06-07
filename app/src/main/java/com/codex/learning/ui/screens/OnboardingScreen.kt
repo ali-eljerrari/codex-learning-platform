@@ -31,138 +31,138 @@ import com.codex.learning.data.ContentRepository
 
 @Composable
 fun OnboardingScreen(onStartLearning: (String) -> Unit) {
-        var selectedTrackId by remember { mutableStateOf("grammar") }
-    
-        val infiniteTransition = rememberInfiniteTransition(label = "pulse")
-        val glowIntensityState = infiniteTransition.animateFloat(
-            initialValue = 0.6f,
-            targetValue = 1.0f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(1200, easing = LinearEasing),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "glow"
-        )
-        val glowIntensity = glowIntensityState.value
-    
-        val cursorVisibleState = infiniteTransition.animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(500, easing = LinearEasing),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "cursor"
-        )
-        val cursorVisible = cursorVisibleState.value
-    
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFF10131a))
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            // App Title header
-            item {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = "CODEX_ENGLISH_INIT",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
-                        color = Color(0xFF00d1ff)
-                    )
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = "Initialize english training environment",
-                            fontSize = 13.sp,
-                            fontFamily = FontFamily.Monospace,
-                            color = Color(0xFFbbc9cf)
-                        )
-                        Text(
-                            text = "_",
-                            fontSize = 13.sp,
-                            fontFamily = FontFamily.Monospace,
-                            color = if (cursorVisible > 0.5f) Color(0xFF00d1ff) else Color.Transparent,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
-    
-            // Section header
-            item {
+    var selectedTrackId by remember { mutableStateOf("python") }
+
+    val infiniteTransition = rememberInfiniteTransition(label = "pulse")
+    val glowIntensityState = infiniteTransition.animateFloat(
+        initialValue = 0.6f,
+        targetValue = 1.0f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1200, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "glow"
+    )
+    val glowIntensity = glowIntensityState.value
+
+    val cursorVisibleState = infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(500, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "cursor"
+    )
+    val cursorVisible = cursorVisibleState.value
+
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF10131a))
+            .padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        // App Title header
+        item {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 32.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
                 Text(
-                    text = "SELECT_ENGLISH_TRACK",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    text = "CODEX_SYSTEM_INIT",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily.Monospace,
-                    color = Color(0xFFbbc9cf),
-                    modifier = Modifier.fillMaxWidth()
+                    color = Color(0xFF00d1ff)
                 )
-            }
-    
-            // Dynamic Language Track Cards
-            items(ContentRepository.tracks) { track ->
-                val icon = when (track.iconName) {
-                    "grammar" -> Icons.Default.Layers
-                    "vocabulary" -> Icons.Default.DataObject
-                    "business" -> Icons.Default.Terminal
-                    "pronunciation" -> Icons.Default.SettingsInputComponent
-                    else -> Icons.Default.Code
-                }
-                val accentColor = Color(track.accentColorHex.toLong(16))
-                val isSelected = selectedTrackId == track.id
-    
-                TrackCard(
-                    title = track.name,
-                    description = track.description,
-                    icon = icon,
-                    accentColor = accentColor,
-                    isSelected = isSelected,
-                    onClick = { selectedTrackId = track.id },
-                    glowFactor = glowIntensity
-                )
-            }
-    
-            item {
-                Spacer(modifier = Modifier.height(32.dp))
-                
-                // Start learning CTA
-                Button(
-                    onClick = { onStartLearning(selectedTrackId) },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF00d1ff)
-                    ),
-                    shape = RoundedCornerShape(4.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(56.dp)
-                        .shadow(
-                            elevation = (8 * glowIntensity).dp,
-                            shape = RoundedCornerShape(4.dp),
-                            ambientColor = Color(0xFF00d1ff),
-                            spotColor = Color(0xFF00d1ff)
-                        ),
-                    border = BorderStroke(1.dp, Color(0xFFa4e6ff))
-                ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "RUN INIT_LEARNING",
-                        color = Color(0xFF10131a),
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace
+                        text = "Initialize developer environment",
+                        fontSize = 13.sp,
+                        fontFamily = FontFamily.Monospace,
+                        color = Color(0xFFbbc9cf)
+                    )
+                    Text(
+                        text = "_",
+                        fontSize = 13.sp,
+                        fontFamily = FontFamily.Monospace,
+                        color = if (cursorVisible > 0.5f) Color(0xFF00d1ff) else Color.Transparent,
+                        fontWeight = FontWeight.Bold
                     )
                 }
-                Spacer(modifier = Modifier.height(48.dp))
             }
         }
+
+        // Section header
+        item {
+            Text(
+                text = "SELECT_PROGRAMMING_TRACK",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                fontFamily = FontFamily.Monospace,
+                color = Color(0xFFbbc9cf),
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+
+        // Dynamic Language Track Cards
+        items(ContentRepository.tracks) { track ->
+            val icon = when (track.iconName) {
+                "kotlin" -> Icons.Default.Layers
+                "go" -> Icons.Default.Terminal
+                "ts" -> Icons.Default.DataObject
+                "rust" -> Icons.Default.SettingsInputComponent
+                else -> Icons.Default.Code
+            }
+            val accentColor = Color(track.accentColorHex.toLong(16))
+            val isSelected = selectedTrackId == track.id
+
+            TrackCard(
+                title = track.name,
+                description = track.description,
+                icon = icon,
+                accentColor = accentColor,
+                isSelected = isSelected,
+                onClick = { selectedTrackId = track.id },
+                glowFactor = glowIntensity
+            )
+        }
+
+        item {
+            Spacer(modifier = Modifier.height(32.dp))
+            
+            // Start learning CTA
+            Button(
+                onClick = { onStartLearning(selectedTrackId) },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF00d1ff)
+                ),
+                shape = RoundedCornerShape(4.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .shadow(
+                        elevation = (8 * glowIntensity).dp,
+                        shape = RoundedCornerShape(4.dp),
+                        ambientColor = Color(0xFF00d1ff),
+                        spotColor = Color(0xFF00d1ff)
+                    ),
+                border = BorderStroke(1.dp, Color(0xFFa4e6ff))
+            ) {
+                Text(
+                    text = "RUN INIT_LEARNING",
+                    color = Color(0xFF10131a),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.Monospace
+                )
+            }
+            Spacer(modifier = Modifier.height(48.dp))
+        }
+    }
 }
 
 @Composable
